@@ -1,23 +1,12 @@
-{#
-/**
- * Block Name: Editor Block
- *
- */
-#}
-<section id="{{ block.anchor ? block.anchor : 'block-editor-' ~ block.id }}" class="b-editor">
-    
-    <div class="b-editor__inner {{ fields.background_color }}" data-aos="fade-up">
-        <div class="{% if not fields.full_width %}container{% endif %} {% if fields.small %}small-container{% endif %}">
-            {% if fields.title %}
-                <h2>{{ fields.title }}</h2>
-            {% endif %}
-            {% if fields.content %}
-                <div class="text-500">{{ fields.content }}</div>
-            {% endif %}
-            {% if fields.button %}
-                <a href="{{ fields.button.url }}" class="btn btn-primary lg">{{ fields.button.title }}</a>
-            {% endif %}
-        </div>
-    </div>
-
+{# Blok: Tekst — vrije inhoud #}
+<section id="{{ block_id }}" class="block page-content">
+	<div class="block-inner">
+		{% include 'blocks/_head.twig' with { no_lede: true } %}
+		{% if fields.tekst %}
+			<div class="text-body">{{ fields.tekst }}</div>
+		{% elseif not fields.titel %}
+			{% include 'blocks/_empty.twig' with { message: 'Vul een titel en tekst in' } %}
+		{% endif %}
+		{% include 'blocks/_buttons.twig' with { buttons_class: 'editor-cta' } %}
+	</div>
 </section>

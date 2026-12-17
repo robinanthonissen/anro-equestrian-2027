@@ -1,17 +1,15 @@
 {% block html_head_container %}
-
-{% include 'partial/html-head.twig' %}
-	{% block head %}
-	{% endblock %}
+	{% include 'partial/html-head.twig' %}
+	{% block head %}{% endblock %}
 {% endblock %}
 
-	<body class="{{body_class}}" data-template="base.twig">
+	<body class="{{ body_class }}" data-template="base.twig">
 		{% if options.mode == "production" %}
 			{{ options.ga_body }}
 		{% endif %}
+		<a class="skip-link" href="#main">Naar de inhoud</a>
 		{% include 'partial/header.twig' %}
-		{% include 'partial/menu.twig' %}
-		<main id="app" class="app">
+		<main id="main" class="app">
 			{% block content %}
 				Sorry, no content
 			{% endblock %}
@@ -19,6 +17,7 @@
 		{% block footer %}
 			{% include 'partial/footer.twig' %}
 		{% endblock %}
+		{% include 'partial/lightbox.twig' %}
 		{{ function('wp_footer') }}
 	</body>
 </html>

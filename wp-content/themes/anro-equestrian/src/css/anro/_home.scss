@@ -1,0 +1,76 @@
+.home-hero{
+  position: relative;
+  min-height: calc(100vh - var(--header-h));
+  min-height: calc(100svh - var(--header-h));
+  display:flex;
+  align-items:center;
+  overflow: hidden;
+
+  @include media(lg, max){ min-height: auto; padding-top: 22vh; }
+}
+.home-hero-visual{
+  position:absolute; inset:0; overflow:hidden; background:#05070a;
+
+  &::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image: var(--hero-image);
+    background-size: cover;
+    background-position: center 35%;
+    filter: saturate(1.05) contrast(1.05) brightness(0.65) blur(0.5px);
+    transform: scale(1.08);
+  }
+  &::after{
+    content:"";
+    position:absolute; inset:0;
+    background: linear-gradient(180deg, rgba(5,6,8,0.15) 0%, rgba(5,6,8,0.4) 55%, rgba(5,6,8,0.9) 100%);
+  }
+}
+.home-hero-inner{
+  position: relative;
+  z-index: 2;
+  padding-top: clamp(48px, 10vh, 96px);
+  padding-bottom: clamp(48px, 10vh, 96px);
+}
+.home-hero-panel{
+  max-width: 560px;
+  padding: clamp(28px, 4vh, 44px) clamp(24px, 3vw, 40px);
+  display:flex;
+  flex-direction:column;
+  gap: 16px;
+
+  .tagline{
+    font-family: var(--font-heading);
+    font-weight: 500;
+    font-size: clamp(0.68rem, 1vw, 0.78rem);
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+  }
+  .panel-cta{ gap: 12px; margin-top: 6px; }
+  @include media(lg, max){ max-width: 620px; }
+}
+
+.intro-grid{
+  display:grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: clamp(32px, 6vw, 72px);
+  align-items:start;
+
+  .text-body{ margin-top: 16px; }
+  .panel-cta{ margin-top: 24px; }
+  @include media(lg, max){ grid-template-columns: 1fr; }
+}
+.intro-card{
+  padding: clamp(24px, 3vw, 36px);
+  .heading-lg{ font-size: 1.3rem; margin: 10px 0 14px; }
+}
+
+.stat-row{ display:flex; gap: clamp(24px, 4vw, 56px); flex-wrap:wrap; margin-top: 20px; }
+.stat{
+  display:flex; flex-direction:column; gap: 4px;
+  .num{ font-family: var(--font-heading); font-weight:500; font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--gold-soft); }
+  .cap{ font-size: 0.74rem; letter-spacing: 0.06em; color: rgba(246,241,231,0.6); }
+}
+
+.featured-more{ margin-top: 32px; }

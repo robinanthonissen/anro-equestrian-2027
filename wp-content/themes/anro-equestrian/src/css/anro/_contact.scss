@@ -1,0 +1,69 @@
+.contact-grid{
+  display:grid;
+  grid-template-columns: 1fr 0.85fr;
+  gap: clamp(32px, 5vw, 56px);
+  align-items:start;
+  @include media(lg, max){ grid-template-columns: 1fr; }
+}
+
+.contact-form, .contact-form form{ display:flex; flex-direction:column; gap: 18px; }
+.form-row{
+  display:grid; grid-template-columns: 1fr 1fr; gap: 18px;
+  @include media(md, max){ grid-template-columns: 1fr; }
+}
+.form-group{ display:flex; flex-direction:column; gap: 8px; }
+.form-group label, .contact-form label{
+  font-family: var(--font-heading); font-size: 0.68rem; letter-spacing: 0.14em;
+  text-transform:uppercase; color: rgba(227,196,137,0.75);
+}
+.contact-form{
+  input[type="text"], input[type="email"], input[type="tel"], input[type="url"], input[type="number"], textarea, select{
+    width: 100%;
+    font-family: var(--font-body);
+    font-size: 1rem; // ≥16px: geen auto-zoom op iOS
+    color: var(--paper);
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    padding: 13px 16px;
+    transition: border-color .2s ease, background .2s ease;
+
+    &:focus{ outline: none; border-color: var(--gold-soft); background: rgba(255,255,255,0.06); }
+    &::placeholder{ color: rgba(246,241,231,0.35); }
+  }
+  textarea{ min-height: 140px; resize: vertical; }
+  input[type="checkbox"], input[type="radio"]{ accent-color: var(--gold); }
+}
+
+// ---- Contact Form 7 in dezelfde stijl ----
+.contact-form{
+  .wpcf7-form-control-wrap{ display:block; }
+  .wpcf7-not-valid{ border-color: rgba(200,90,90,0.7) !important; }
+  .wpcf7-not-valid-tip{ margin-top: 6px; font-size: .8rem; color: #f3caca; }
+  .wpcf7-spinner{ margin: 0 0 0 12px; vertical-align: middle; }
+  .wpcf7-submit{ align-self: flex-start; }
+  .wpcf7-response-output{
+    margin: 0 !important;
+    border-radius: 14px;
+    padding: 14px 18px !important;
+    font-size: 0.88rem;
+    border: 1px solid var(--line) !important;
+  }
+  form.sent .wpcf7-response-output{ background: rgba(120,180,120,0.12); border-color: rgba(120,180,120,0.35) !important; color: #cdeccd; }
+  form.invalid .wpcf7-response-output, form.failed .wpcf7-response-output, form.spam .wpcf7-response-output, form.unaccepted .wpcf7-response-output{
+    background: rgba(200,90,90,0.12); border-color: rgba(200,90,90,0.35) !important; color: #f3caca;
+  }
+  .wpcf7-list-item{ margin: 0; }
+  .wpcf7-acceptance label{ font-family: var(--font-body); font-size: .85rem; letter-spacing: 0; text-transform: none; color: rgba(246,241,231,0.72); display: flex; gap: 10px; align-items: flex-start; }
+  @include media(sm, max){ .wpcf7-submit{ width: 100%; } }
+}
+.contact-form-missing{ padding: 22px; }
+
+.contact-info-card{ padding: 28px 26px; display:flex; flex-direction:column; gap: 18px; }
+// align-items:flex-start: onderlijning volgt enkel de tekst, niet de volle breedte
+.contact-info-row{
+  display:flex; flex-direction:column; align-items:flex-start; gap: 4px;
+  a{ color: var(--paper); text-decoration:none; border-bottom: 1px solid rgba(255,255,255,0.25); overflow-wrap: anywhere; }
+  a:hover{ color: var(--gold-soft); border-color: var(--gold-soft); }
+  .value{ margin-top: 2px; }
+}

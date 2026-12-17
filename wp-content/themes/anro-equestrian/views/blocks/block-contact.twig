@@ -1,42 +1,42 @@
-{#
-/**
- * Block Name: Contact Block
- *
- */
-#}
-<section id="{{ block.anchor ? block.anchor : 'block-contact-' ~ block.id }}" class="b-contact">
-    <div class="container">
-        <div class="row">
-            <div class="b-contact__form">
-                <div class="b-contact__form-inner" data-aos="fade-up">
-                    <h3>{{ fields.form_title }}</h3>
-                    <div class="text-500 b-contact__form-form">{{ fields.form }}</div>
-                </div>
-            </div>
-            <div class="b-contact__info">
-                <div class="b-contact__info-inner" data-aos="fade-up">
-                    {% if fields.info_title %}
-                        <h3>{{ fields.info_title }}</h3>
-                    {% endif %}
-                    <div class="text-500 b-contact__info-info">
-                        {% if options.address or options.zip_code or options.city %}
-							<a href="https://www.google.com/maps/search/?api=1&query={{ function('rawurlencode', options.address) }} {{ function('rawurlencode', options.zip_code) }} {{ function('rawurlencode', options.city) }}" target="_blank">{{ options.address }}<br>{{ options.zip_code }} - {{ options.city }}</a>
-						{% endif %}
-						{% if options.phone %}
-							<a href="callto:{{ options.phone }}">{{ options.phone }}</a>
-						{% endif %}
-						{% if options.email %}
-							<a href="mailto:{{ options.email }}">{{ options.email }}</a>
-						{% endif %}
-						{% if options.vat %}
-							<a href="#">{{ options.vat }}</a>
-						{% endif %}
-                    </div>
-                    <div class="b-contact__info-socials">
-                        {% include 'partial/socials.twig' %}
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+{# Blok: Contact — formulier + bedrijfsgegevens #}
+{% set form = fields.formulier ? function('do_shortcode', fields.formulier) : function('anro_contact_form') %}
+<section id="{{ block_id }}" class="block">
+	<div class="block-inner">
+		{% include 'blocks/_head.twig' %}
+
+		<div class="contact-grid">
+			<div class="contact-form">
+				{% if form %}
+					{{ form }}
+				{% else %}
+					<div class="card contact-form-missing">
+						<p class="text-body--lede">Mail ons op <a href="mailto:{{ company.email }}">{{ company.email }}</a> of bel ons gerust.</p>
+					</div>
+				{% endif %}
+			</div>
+
+			<div class="contact-info-card card">
+				<div class="contact-info-row">
+					<span class="eyebrow">Adres</span>
+					<a href="{{ company.maps_url }}" target="_blank" rel="noopener">{{ company.address }}<br>{{ company.city_line }}</a>
+				</div>
+				<div class="contact-info-row">
+					<span class="eyebrow">E-mail</span>
+					<a href="mailto:{{ company.email }}">{{ company.email }}</a>
+				</div>
+				{% for person in people %}
+					<div class="contact-info-row">
+						<span class="eyebrow">{{ person.first }}</span>
+						<a href="tel:{{ person.tel }}">{{ person.phone }}</a>
+					</div>
+				{% endfor %}
+				{% if company.vat %}
+					<div class="contact-info-row">
+						<span class="eyebrow">Ondernemingsnummer</span>
+						<span class="value">{{ company.vat }}</span>
+					</div>
+				{% endif %}
+			</div>
+		</div>
+	</div>
 </section>

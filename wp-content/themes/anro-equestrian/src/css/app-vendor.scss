@@ -20,6 +20,6 @@
 @import "./../../node_modules/bootstrap/scss/_grid.scss";
 @import "./../../node_modules/bootstrap/scss/_helpers.scss";
 @import "./../../node_modules/bootstrap/scss/_root.scss";
-@import "./../../node_modules/bootstrap/scss/_buttons.scss";
+// Knoppen komen uit anro/_components.scss (geen Bootstrap-.btn, om conflicten te vermijden)
 
 @import "./base/variables.scss";

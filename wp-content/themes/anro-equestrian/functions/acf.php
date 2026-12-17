@@ -3,15 +3,18 @@
  * ACF Options pages
  */
 
-if ( function_exists('acf_add_options_page') ) {
-	acf_add_options_page(array(
-		'page_title' 	=> 'Website',
-		'menu_title'	=> 'Website',
-		'menu_slug' 	=> 'website-settings',
-		'capability'	=> 'edit_posts',
-		'redirect'		=> false
-	));
-}
+// Via acf/init: vroeger registreren triggert in WP 6.7+ een textdomain-notice.
+add_action( 'acf/init', function() {
+	if ( function_exists('acf_add_options_page') ) {
+		acf_add_options_page(array(
+			'page_title' 	=> 'Website',
+			'menu_title'	=> 'Website',
+			'menu_slug' 	=> 'website-settings',
+			'capability'	=> 'edit_posts',
+			'redirect'		=> false
+		));
+	}
+});
 
 /**
  * Set default ACF values

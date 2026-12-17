@@ -1,0 +1,10 @@
+{# Knoppen: fields.knop_1 (goud) en fields.knop_2 (omlijnd) — ACF link-velden #}
+{% if (fields.knop_1 and fields.knop_1.url) or (fields.knop_2 and fields.knop_2.url) %}
+	<div class="panel-cta {{ buttons_class ?? '' }}">
+		{% for knop in [fields.knop_1, fields.knop_2] %}
+			{% if knop and knop.url %}
+				<a class="btn {{ loop.first ? 'btn-primary' : 'btn-ghost' }}" href="{{ knop.url }}"{{ knop.target ? ' target="' ~ knop.target ~ '" rel="noopener"' }}>{{ knop.title ?: 'Meer info' }}</a>
+			{% endif %}
+		{% endfor %}
+	</div>
+{% endif %}

@@ -1,0 +1,26 @@
+{# Paardkaart — gebruikt op de homepage (uitgelicht) en het overzicht.
+   Variabelen: horse (AnroPaard), show_tags (bool) #}
+{% set img = horse.card_image %}
+<a class="horse-card card" href="{{ horse.link }}" data-tags="{{ horse.tag_values }}">
+	<div class="horse-card-media">
+		{% if img %}
+			<img src="{{ img.src('img-small') }}" srcset="{{ img.srcset }}" sizes="(max-width: 575px) 92vw, (max-width: 1023px) 46vw, 340px" alt="{{ img.alt ?: horse.title }}" width="{{ img.width }}" height="{{ img.height }}" loading="lazy">
+		{% else %}
+			<img src="{{ theme.link }}/src/img/anro/placeholder.jpg" alt="{{ horse.title }} — foto volgt" width="900" height="1125" loading="lazy">
+		{% endif %}
+		{% if horse.jaar %}
+			<span class="pill"><span class="pill-text">{{ horse.jaar }}</span></span>
+		{% endif %}
+	</div>
+	<div class="horse-card-body">
+		<span class="name">{{ horse.title }}</span>
+		<span class="sub">{{ horse.subline }}</span>
+		{% if show_tags and horse.badges %}
+			<div class="tags">
+				{% for badge in horse.badges %}
+					<span class="tag">{{ badge.label }}</span>
+				{% endfor %}
+			</div>
+		{% endif %}
+	</div>
+</a>

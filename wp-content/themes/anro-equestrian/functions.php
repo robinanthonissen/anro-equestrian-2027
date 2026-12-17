@@ -21,4 +21,6 @@ include_once 'functions/admin.php';				     // ADMIN
 include_once 'functions/login.php';				     // LOGIN
 include_once 'functions/gutenberg.php';			     // GUTENBERG
 include_once 'functions/acf.php';					 // ACF OPTIMIZATIONS
+include_once 'functions/anro.php';				     // ANRO HELPERS (bedrijfsgegevens, contactpersonen)
+include_once 'functions/class-anro-paard.php';		 // TIMBER POST-CLASS VOOR PAARDEN
 include_once 'functions/timber.php';				 // INITIALIZE TIMBER

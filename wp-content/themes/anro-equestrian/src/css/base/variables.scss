@@ -1,8 +1,8 @@
 // Colors
-$primary: #00B0FF;
-$secondary: #FA0000;
-$dark: #333333;
-$light: #F3F3F3;
+$primary: #ceaf61; // goud (logo)
+$secondary: #e3c489; // gold-soft
+$dark: #0b0b0c; // ink
+$light: #f6f1e7; // paper
 $gray: #3F3D3F;
 $gray-600: #5F5D5F;
 $black: #000000;
@@ -28,8 +28,8 @@ $border-radius-lg: 16px;
 $box-shadow: 0px 2px 4px 0px $light;
 
 // Font
-$font-normal: 'Euclid Circular', 'Helvetica Neue', Helvetica, Verdana, Geneva, Arial, sans-serif;
-$font-heading: 'Euclid Circular', 'Helvetica Neue', Helvetica, Verdana, Geneva, Arial, sans-serif;
+$font-normal: 'AlethiaPro', 'Optima', 'Century Gothic', sans-serif;
+$font-heading: 'VolkoSans', sans-serif;
 
 $font-icons: 'Font Awesome 5 Free';
 $font-brands: 'Font Awesome 5 Brands';

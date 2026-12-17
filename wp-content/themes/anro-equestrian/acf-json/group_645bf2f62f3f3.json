@@ -1,13 +1,53 @@
 {
     "key": "group_645bf2f62f3f3",
-    "title": "Block - Cards",
+    "title": "Blok - Kaarten",
     "fields": [
         {
-            "key": "field_645bf2f689273",
-            "label": "Content",
-            "name": "",
+            "key": "field_anro_cards_eyebrow",
+            "label": "Bovenschrift",
+            "name": "eyebrow",
             "aria-label": "",
-            "type": "tab",
+            "type": "text",
+            "instructions": "Kleine gouden hoofdletters boven de titel.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_anro_cards_titel",
+            "label": "Titel",
+            "name": "titel",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "67",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_anro_cards_tekst",
+            "label": "Tekst",
+            "name": "tekst",
+            "aria-label": "",
+            "type": "textarea",
             "instructions": "",
             "required": 0,
             "conditional_logic": 0,
@@ -16,13 +56,36 @@
                 "class": "",
                 "id": ""
             },
-            "placement": "top",
-            "endpoint": 0
+            "default_value": "",
+            "maxlength": "",
+            "rows": 2,
+            "placeholder": "",
+            "new_lines": ""
         },
         {
-            "key": "field_645bf31889274",
-            "label": "Cards",
-            "name": "cards",
+            "key": "field_anro_cards_nummers",
+            "label": "Nummer de kaarten (01, 02, …)",
+            "name": "nummers",
+            "aria-label": "",
+            "type": "true_false",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "",
+            "default_value": 1,
+            "ui": 1,
+            "ui_on_text": "",
+            "ui_off_text": ""
+        },
+        {
+            "key": "field_anro_cards_kaarten",
+            "label": "Kaarten",
+            "name": "kaarten",
             "aria-label": "",
             "type": "repeater",
             "instructions": "",
@@ -33,44 +96,18 @@
                 "class": "",
                 "id": ""
             },
-            "layout": "row",
-            "pagination": 0,
+            "layout": "block",
             "min": 0,
             "max": 0,
             "collapsed": "",
-            "button_label": "Nieuwe regel",
+            "button_label": "Kaart toevoegen",
+            "pagination": 0,
             "rows_per_page": 20,
             "sub_fields": [
                 {
-                    "key": "field_645bf32289275",
-                    "label": "Image",
-                    "name": "image",
-                    "aria-label": "",
-                    "type": "image",
-                    "instructions": "",
-                    "required": 0,
-                    "conditional_logic": 0,
-                    "wrapper": {
-                        "width": "",
-                        "class": "",
-                        "id": ""
-                    },
-                    "return_format": "array",
-                    "library": "all",
-                    "min_width": "",
-                    "min_height": "",
-                    "min_size": "",
-                    "max_width": "",
-                    "max_height": "",
-                    "max_size": "",
-                    "mime_types": "",
-                    "preview_size": "medium",
-                    "parent_repeater": "field_645bf31889274"
-                },
-                {
-                    "key": "field_645bf33389276",
-                    "label": "Title",
-                    "name": "title",
+                    "key": "field_anro_cards_kaarten_titel",
+                    "label": "Titel",
+                    "name": "titel",
                     "aria-label": "",
                     "type": "text",
                     "instructions": "",
@@ -86,14 +123,14 @@
                     "placeholder": "",
                     "prepend": "",
                     "append": "",
-                    "parent_repeater": "field_645bf31889274"
+                    "parent_repeater": "field_anro_cards_kaarten"
                 },
                 {
-                    "key": "field_645bf33d89277",
-                    "label": "Content",
-                    "name": "content",
+                    "key": "field_anro_cards_kaarten_tekst",
+                    "label": "Tekst",
+                    "name": "tekst",
                     "aria-label": "",
-                    "type": "wysiwyg",
+                    "type": "textarea",
                     "instructions": "",
                     "required": 0,
                     "conditional_logic": 0,
@@ -103,100 +140,13 @@
                         "id": ""
                     },
                     "default_value": "",
-                    "tabs": "all",
-                    "toolbar": "full",
-                    "media_upload": false,
-                    "delay": 0,
-                    "parent_repeater": "field_645bf31889274"
-                },
-                {
-                    "key": "field_645bf34a89278",
-                    "label": "Button",
-                    "name": "button",
-                    "aria-label": "",
-                    "type": "link",
-                    "instructions": "",
-                    "required": 0,
-                    "conditional_logic": 0,
-                    "wrapper": {
-                        "width": "",
-                        "class": "",
-                        "id": ""
-                    },
-                    "return_format": "array",
-                    "parent_repeater": "field_645bf31889274"
+                    "maxlength": "",
+                    "rows": 2,
+                    "placeholder": "",
+                    "new_lines": "",
+                    "parent_repeater": "field_anro_cards_kaarten"
                 }
             ]
-        },
-        {
-            "key": "field_645bf36589279",
-            "label": "Settings",
-            "name": "",
-            "aria-label": "",
-            "type": "tab",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "placement": "top",
-            "endpoint": 0
-        },
-        {
-            "key": "field_645bf3768927a",
-            "label": "Full Width",
-            "name": "full_width",
-            "aria-label": "",
-            "type": "true_false",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "message": "",
-            "default_value": 0,
-            "ui_on_text": "",
-            "ui_off_text": "",
-            "ui": true
-        },
-        {
-            "key": "field_6654eb284cdaa",
-            "label": "Background Color",
-            "name": "background_color",
-            "aria-label": "",
-            "type": "select",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "choices": {
-                "bg-primary": "Primary",
-                "bg-secondary": "Secondary",
-                "bg-primary-faded": "Primary Faded",
-                "bg-secondary-faded": "Secondary Faded",
-                "bg-white": "White",
-                "bg-black": "Black",
-                "bg-dark": "Dark",
-                "bg-light": "Light",
-                "bg-transparent": "Transparent"
-            },
-            "default_value": "bg-transparent",
-            "return_format": "value",
-            "multiple": 0,
-            "allow_null": 0,
-            "ui": true,
-            "ajax": 0,
-            "placeholder": ""
         }
     ],
     "location": [
@@ -204,7 +154,7 @@
             {
                 "param": "block",
                 "operator": "==",
-                "value": "acf\/cards"
+                "value": "acf/cards"
             }
         ]
     ],
@@ -217,5 +167,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1683747739
+    "modified": 1797522007
 }

@@ -1,13 +1,22 @@
 {% extends "base.twig" %}
 
+{# Pagina's worden opgebouwd met de ACF-blokken (views/blocks/). Elk blok
+   brengt zijn eigen <section> mee, dus de inhoud wordt rechtstreeks getoond.
+   Oudere pagina's zonder blokken (bv. de standaard privacyverklaring) krijgen
+   een eenvoudige tekstopmaak met de paginatitel als H1. #}
 {% block content %}
-	<div class="content-wrapper">
-		<article class="post-type-{{post.post_type}}" id="post-{{post.ID}}">
-			<section class="article-content">
-				<div class="article-body">
-					{{post.content}}
+	<article class="post-type-{{ post.post_type }}" id="post-{{ post.ID }}">
+		{% if '<!-- wp:acf/' in post.post_content %}
+			{{ post.content }}
+		{% else %}
+			<section class="block page-content">
+				<div class="block-inner">
+					<div class="block-head">
+						<h1 class="heading-xl">{{ post.title }}</h1>
+					</div>
+					<div class="text-body">{{ post.content }}</div>
 				</div>
 			</section>
-		</article>
-	</div><!-- /content-wrapper -->
+		{% endif %}
+	</article>
 {% endblock %}

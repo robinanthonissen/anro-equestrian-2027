@@ -1,56 +1,99 @@
 {
     "key": "group_6322299d77c9e",
-    "title": "Block - Image Text",
+    "title": "Blok - Afbeelding + tekst",
     "fields": [
         {
-            "key": "field_645bf2bc9187b",
-            "label": "Content",
-            "name": "",
-            "aria-label": "",
-            "type": "tab",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "placement": "top",
-            "endpoint": 0
-        },
-        {
-            "key": "field_632229ab9c4d4",
-            "label": "Image",
-            "name": "image",
+            "key": "field_anro_image_text_afbeelding",
+            "label": "Afbeelding",
+            "name": "afbeelding",
             "aria-label": "",
             "type": "image",
             "instructions": "",
-            "required": 0,
+            "required": 1,
             "conditional_logic": 0,
             "wrapper": {
-                "width": "",
+                "width": "50",
                 "class": "",
                 "id": ""
             },
-            "return_format": "array",
-            "preview_size": "medium",
+            "return_format": "id",
             "library": "all",
+            "preview_size": "medium",
             "min_width": "",
             "min_height": "",
             "min_size": "",
             "max_width": "",
             "max_height": "",
             "max_size": "",
-            "mime_types": ""
+            "mime_types": "jpg,jpeg,png,webp"
         },
         {
-            "key": "field_632229b49c4d5",
-            "label": "Title",
-            "name": "title",
+            "key": "field_anro_image_text_afbeelding_rechts",
+            "label": "Afbeelding rechts",
+            "name": "afbeelding_rechts",
+            "aria-label": "",
+            "type": "true_false",
+            "instructions": "Standaard staat de afbeelding links.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "message": "",
+            "default_value": 0,
+            "ui": 1,
+            "ui_on_text": "",
+            "ui_off_text": ""
+        },
+        {
+            "key": "field_anro_image_text_eyebrow",
+            "label": "Bovenschrift",
+            "name": "eyebrow",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Kleine gouden hoofdletters boven de titel.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_anro_image_text_titel",
+            "label": "Titel",
+            "name": "titel",
             "aria-label": "",
             "type": "text",
             "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "67",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_anro_image_text_h1",
+            "label": "Titel als H1 (paginatitel)",
+            "name": "h1",
+            "aria-label": "",
+            "type": "true_false",
+            "instructions": "Zet aan voor het eerste blok van een pagina zonder hero. Eén H1 per pagina.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -58,16 +101,16 @@
                 "class": "",
                 "id": ""
             },
-            "default_value": "",
-            "placeholder": "",
-            "prepend": "",
-            "append": "",
-            "maxlength": ""
+            "message": "",
+            "default_value": 0,
+            "ui": 1,
+            "ui_on_text": "",
+            "ui_off_text": ""
         },
         {
-            "key": "field_632229b89c4d6",
-            "label": "Text",
-            "name": "text",
+            "key": "field_anro_image_text_tekst",
+            "label": "Tekst",
+            "name": "tekst",
             "aria-label": "",
             "type": "wysiwyg",
             "instructions": "",
@@ -79,116 +122,42 @@
                 "id": ""
             },
             "default_value": "",
-            "tabs": "all",
-            "toolbar": "full",
-            "media_upload": false,
+            "tabs": "visual",
+            "toolbar": "basic",
+            "media_upload": 0,
             "delay": 0
         },
         {
-            "key": "field_632229c29c4d7",
-            "label": "Button",
-            "name": "button",
+            "key": "field_anro_image_text_knop_1",
+            "label": "Knop (goud)",
+            "name": "knop_1",
             "aria-label": "",
             "type": "link",
             "instructions": "",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
-                "width": "",
+                "width": "50",
                 "class": "",
                 "id": ""
             },
             "return_format": "array"
         },
         {
-            "key": "field_645bf2c99187c",
-            "label": "Settings",
-            "name": "",
+            "key": "field_anro_image_text_knop_2",
+            "label": "Knop (omlijnd)",
+            "name": "knop_2",
             "aria-label": "",
-            "type": "tab",
+            "type": "link",
             "instructions": "",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
-                "width": "",
+                "width": "50",
                 "class": "",
                 "id": ""
             },
-            "placement": "top",
-            "endpoint": 0
-        },
-        {
-            "key": "field_632229c99c4d8",
-            "label": "Reverse",
-            "name": "reverse",
-            "aria-label": "",
-            "type": "true_false",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "message": "",
-            "default_value": 0,
-            "ui": true,
-            "ui_on_text": "",
-            "ui_off_text": ""
-        },
-        {
-            "key": "field_645bf7d15897e",
-            "label": "Full Width",
-            "name": "full_width",
-            "aria-label": "",
-            "type": "true_false",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "message": "",
-            "default_value": 0,
-            "ui_on_text": "",
-            "ui_off_text": "",
-            "ui": true
-        },
-        {
-            "key": "field_6654eac12a44b",
-            "label": "Background Color",
-            "name": "background_color",
-            "aria-label": "",
-            "type": "select",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "choices": {
-                "bg-primary": "Primary",
-                "bg-secondary": "Secondary",
-                "bg-primary-faded": "Primary Faded",
-                "bg-secondary-faded": "Secondary Faded",
-                "bg-white": "White",
-                "bg-black": "Black",
-                "bg-dark": "Dark",
-                "bg-light": "Light",
-                "bg-transparent": "Transparent"
-            },
-            "default_value": "bg-transparent",
-            "return_format": "value",
-            "multiple": 0,
-            "allow_null": 0,
-            "ui": true,
-            "ajax": 0,
-            "placeholder": ""
+            "return_format": "array"
         }
     ],
     "location": [
@@ -196,7 +165,7 @@
             {
                 "param": "block",
                 "operator": "==",
-                "value": "acf\/image-text"
+                "value": "acf/image-text"
             }
         ]
     ],
@@ -209,5 +178,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1683748834
+    "modified": 1797522007
 }

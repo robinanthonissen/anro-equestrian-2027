@@ -1,0 +1,24 @@
+@mixin anro-tokens{
+  --gold: #{$primary};
+  --gold-soft: #{$secondary};
+  --ink: #{$dark};
+  --ink-2: #141416;
+  --ink-3: #1b1b1e;
+  --paper: #{$light};
+  --glass-border: rgba(255,255,255,0.14);
+  --glass-fill: rgba(12,12,13,0.42);
+  --line: rgba(246,241,231,0.12);
+  --radius-card: 26px;
+  --radius-pill: 999px;
+  --container: 1160px;
+  --header-h: 84px;
+  --font-heading: "VolkoSans", sans-serif;
+  --font-body: "AlethiaPro", "Optima", "Century Gothic", sans-serif;
+
+  @include media(lg, max){
+    --header-h: 72px;
+    --radius-card: 22px;
+  }
+}
+
+:root{ @include anro-tokens; }

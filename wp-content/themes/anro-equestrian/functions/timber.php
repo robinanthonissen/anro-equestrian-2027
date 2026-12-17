@@ -1,38 +1,39 @@
 <?php
 /**
- * If you are installing Timber as a Composer dependency in your theme, you'll need this block
- * to load your dependencies and initialize Timber. If you are using Timber via the WordPress.org
- * plug-in, you can safely delete this block.
+ * Timber 2 initialiseren (geïnstalleerd via composer, zie composer.json).
+ *
+ * Let op: Timber 2 heeft protected constructors voor Post/Menu/... —
+ * gebruik altijd Timber::get_post(), Timber::get_posts(), Timber::get_menu().
  */
-$composer_autoload = __DIR__ . '/vendor/autoload.php';
-if ( file_exists($composer_autoload) ) {
-	require_once( $composer_autoload );
-	$timber = new Timber\Timber();
+$composer_autoload = get_template_directory() . '/vendor/autoload.php';
+if ( file_exists( $composer_autoload ) ) {
+	require_once $composer_autoload;
 }
 
-/**
- * This ensures that Timber is loaded and available as a PHP class.
- * If not, it gives an error message to help direct developers on where to activate
- */
-if ( ! class_exists( 'Timber' ) ) {
+if ( ! class_exists( 'Timber\Timber' ) ) {
 	add_action( 'admin_notices', function() {
-		echo '<div class="error"><p>Timber not activated. Make sure you activate the plugin in <a href="' . esc_url( admin_url( 'plugins.php#timber' ) ) . '">' . esc_url( admin_url( 'plugins.php' ) ) . '</a></p></div>';
+		echo '<div class="error"><p>Timber ontbreekt. Voer <code>composer install</code> uit in de themamap.</p></div>';
 	});
-	add_filter('template_include', function( $template ) {
+	add_filter( 'template_include', function( $template ) {
 		return get_stylesheet_directory() . '/static/no-timber.html';
 	});
 	return;
 }
 
-/**
- * By default, Timber does NOT autoescape values. Want to enable Twig's autoescape?
- * No prob! Just set this value to true
- */
-Timber::$autoescape = false;
+Timber\Timber::init();
+Timber\Timber::$dirname = array( 'views' );
 
 /**
- * We're going to configure our theme inside of a subclass of Timber\Site
- * You can move this to its own file and include here via php's include("MySite.php")
+ * Eigen Post-class voor paarden (zie functions/class-anro-paard.php):
+ * in Twig is elk paard een AnroPaard met o.a. post.jaar, post.tags, post.pedigree.
+ */
+add_filter( 'timber/post/classmap', function( $classmap ) {
+	$classmap['cpt_paard'] = AnroPaard::class;
+	return $classmap;
+});
+
+/**
+ * Globale context, beschikbaar in elke Twig-template.
  */
 class themeSite extends Timber\Site {
 
@@ -42,18 +43,21 @@ class themeSite extends Timber\Site {
 	}
 
 	public function add_to_context( $context ) {
-		$context['main'] = new \Timber\Menu( 'main' );
-		$context['footer_col_1'] = new \Timber\Menu( 'footer_col_1' );
-		$context['footer_col_2'] = new \Timber\Menu( 'footer_col_2' );
-		$context['footer_col_3'] = new \Timber\Menu( 'footer_col_3' );
-		$context['legal'] = new \Timber\Menu( 'legal' );
-		
-		$context['stuff'] = 'This is a test value'; // add me anywhere in a twig template to show me: {{ stuff }}
-		$context['options'] = get_fields('option'); // get all ACF option fields -> example: "{{ options.analytics }}", you can use them globaly on every page
+		$context['nav']    = anro_nav_items();      // header + footer navigatie
+		$context['legal']  = Timber::get_menu( 'legal' );
+
+		$options = function_exists( 'get_fields' ) ? get_fields( 'option' ) : array();
+		$context['options'] = $options ?: array(); // bv. {{ options.email }}
+
+		$context['company'] = anro_company();       // adres, e-mail, btw (met fallbacks)
+		$context['people']  = anro_people();        // contactpersonen
+		$context['links']   = array(
+			'paarden' => get_post_type_archive_link( 'cpt_paard' ),
+			'contact' => anro_page_link( 'contact' ),
+			'over'    => anro_page_link( 'over-ons' ),
+		);
 		return $context;
-
 	}
-
 }
 
 new themeSite();

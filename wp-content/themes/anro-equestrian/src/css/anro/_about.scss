@@ -1,0 +1,52 @@
+.about-grid{
+  display:grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: clamp(32px, 6vw, 72px);
+  align-items:center;
+
+  img{ width: 100%; border-radius: var(--radius-card); border: 1px solid var(--glass-border); object-fit: cover; aspect-ratio: 5 / 6; }
+  .heading-xl{ margin-top: 8px; }
+  .text-body:first-of-type{ margin-top: 18px; }
+  @include media(lg, max){
+    grid-template-columns: 1fr;
+    img{ max-height: 60vh; aspect-ratio: 4 / 3; }
+  }
+}
+
+.people-grid{
+  display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 26px);
+  @include media(md, max){ grid-template-columns: 1fr; }
+}
+.person-card{
+  padding: 22px 24px; display:flex; flex-direction:column; gap: 6px;
+  .name{ font-family: var(--font-heading); font-weight:500; font-size: 1.05rem; }
+  .role{ font-size: 0.78rem; letter-spacing: 0.04em; color: var(--gold-soft); }
+  .text-body--lede{ margin-top: 8px; }
+  a{ color: var(--gold-soft); }
+}
+
+.values-grid{
+  display:grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 26px);
+  @include media(lg, max){ grid-template-columns: 1fr; }
+}
+.value-card{
+  padding: 24px;
+  .heading-lg{ font-size: 1.2rem; margin: 10px 0 8px; }
+}
+
+// Afbeelding rechts (blok "Afbeelding + tekst")
+.about-grid--reverse{
+  grid-template-columns: 1.1fr 0.9fr;
+  > img{ order: 2; }
+  @include media(lg, max){
+    grid-template-columns: 1fr;
+    > img{ order: 0; }
+  }
+}
+.about-cta{ margin-top: 24px; }
+
+// Kaarten: 2 of 4 kaarten → 2 kolommen
+.values-grid--2{
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  @include media(md, max){ grid-template-columns: 1fr; }
+}

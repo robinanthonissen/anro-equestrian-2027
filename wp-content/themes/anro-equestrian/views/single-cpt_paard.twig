@@ -1,0 +1,167 @@
+{% extends "base.twig" %}
+
+{% block content %}
+	{% set hero = post.hero_image %}
+	{% set gallery = post.gallery_items %}
+	{% set pedigree = post.pedigree %}
+	{% set results = post.results %}
+	{% set over = post.meta('over_tekst') %}
+
+	<nav class="subnav" id="subnav" aria-label="Secties">
+		<a class="subnav-back" href="{{ links.paarden }}">&larr; Terug naar overzicht</a>
+		<div class="subnav-links">
+			<a href="#hero">Algemeen</a>
+			{% if over %}<a href="#over">Over {{ post.voornaam }}</a>{% endif %}
+			{% if gallery %}<a href="#galerij">Galerij</a>{% endif %}
+			{% if pedigree %}<a href="#afstamming">Afstamming</a>{% endif %}
+			{% if results %}<a href="#resultaten">Resultaten</a>{% endif %}
+			<a href="#contact">Contact</a>
+		</div>
+	</nav>
+
+	<article class="post-type-{{ post.post_type }}" id="post-{{ post.ID }}">
+		<header class="hero" id="hero">
+			<div class="hero-visual">
+				<img class="hero-bg" src="{{ hero ? hero.src('img-xxlarge') : theme.link ~ '/src/img/anro/placeholder.jpg' }}" {% if hero %}srcset="{{ hero.srcset }}" sizes="100vw"{% endif %} alt="" fetchpriority="high">
+				<div class="hero-caption" aria-hidden="true">
+					<span class="line"></span>
+					<p>{{ site.title }} &middot; {{ company.city }}</p>
+				</div>
+			</div>
+
+			<div class="hero-panel-wrap">
+				<div class="hero-panel-bg" aria-hidden="true"></div>
+				<div class="panel card">
+					{% if post.jaar %}
+						<span class="pill"><span class="pill-text">{{ post.jaar }}</span></span>
+					{% endif %}
+
+					<div>
+						<h1 class="heading-xl">{{ post.title }}</h1>
+						{% if post.meta('ondertitel') %}
+							<p class="subline">{{ post.meta('ondertitel') }}</p>
+						{% endif %}
+					</div>
+
+					<div class="divider"></div>
+
+					<dl class="data-grid">
+						{% for row in post.data_rows %}
+							<div><dt class="label">{{ row.label }}</dt><dd class="value">{{ row.value }}</dd></div>
+						{% endfor %}
+					</dl>
+
+					<div class="panel-cta">
+						{% if pedigree %}<a class="btn btn-primary" href="#afstamming">Bekijk afstamming</a>{% endif %}
+						{% if gallery %}<a class="btn btn-ghost" href="#galerij">Bekijk foto&rsquo;s</a>{% endif %}
+					</div>
+				</div>
+			</div>
+		</header>
+
+		{% if over %}
+			<section class="block" id="over">
+				<div class="block-inner">
+					<div class="block-head">
+						<span class="eyebrow">Over dit paard</span>
+						<h2 class="heading-lg">{{ post.over_titel }}</h2>
+					</div>
+					<div class="text-body">{{ over }}</div>
+				</div>
+			</section>
+		{% endif %}
+
+		{% if gallery %}
+			<section class="block" id="galerij">
+				<div class="block-inner">
+					<div class="block-head">
+						<span class="eyebrow">Beeldmateriaal</span>
+						<h2 class="heading-lg">Galerij</h2>
+						<p class="text-body--lede">Een greep uit recente foto&rsquo;s{{ gallery|filter(i => i.type == 'video')|length ? ' en video' }}. Klik op een beeld voor een grotere weergave.</p>
+					</div>
+
+					<div class="gallery" id="gallery">
+						{% for item in gallery %}
+							{% if item.type == 'video' %}
+								<button type="button" class="gallery-item is-video" data-type="video" data-src="{{ item.src }}" data-caption="{{ item.caption|striptags }}" aria-label="Video afspelen{{ item.caption ? ': ' ~ item.caption|striptags }}">
+									{% set poster = item.poster %}
+									<img src="{{ poster ? poster.src('img-small') : theme.link ~ '/src/img/anro/placeholder.jpg' }}" alt="" loading="lazy">
+									{% if item.caption %}<span class="gallery-caption">{{ item.caption }}</span>{% endif %}
+								</button>
+							{% else %}
+								<button type="button" class="gallery-item" data-type="image" data-full="{{ item.src }}" data-caption="{{ item.caption|striptags }}" aria-label="Vergroot foto{{ item.caption ? ': ' ~ item.caption|striptags }}">
+									<img src="{{ item.image.src('img-small') }}" alt="{{ item.image.alt ?: item.caption|striptags ?: post.title }}" loading="lazy">
+									{% if item.caption %}<span class="gallery-caption">{{ item.caption }}</span>{% endif %}
+								</button>
+							{% endif %}
+						{% endfor %}
+					</div>
+				</div>
+			</section>
+		{% endif %}
+
+		{% if pedigree %}
+			<section class="block" id="afstamming">
+				<div class="block-inner">
+					<div class="block-head">
+						<span class="eyebrow">Bloedlijnen</span>
+						<h2 class="heading-lg">Afstamming</h2>
+					</div>
+
+					<div class="pedigree">
+						{% for box in pedigree %}
+							<div class="ped-box card {{ box.class }}{{ box.accent ? ' card--gold' }}{{ box.parent ? ' ped-parent' }}">
+								<p class="label">{{ box.label }}</p>
+								<p class="value-lg">{{ box.data.name }}</p>
+								{% if box.data.sub %}<p class="ped-sub">{{ box.data.sub }}</p>{% endif %}
+							</div>
+						{% endfor %}
+					</div>
+				</div>
+			</section>
+		{% endif %}
+
+		{% if results %}
+			<section class="block" id="resultaten">
+				<div class="block-inner">
+					<div class="block-head">
+						<span class="eyebrow">Palmares</span>
+						<h2 class="heading-lg">Highlights resultaten</h2>
+					</div>
+
+					<div class="results-list">
+						{% for row in results %}
+							<div class="results-row">
+								<span class="results-year">{{ row.year }}</span>
+								<span class="results-event">{{ row.event }}</span>
+								<span class="results-outcome">{{ row.outcome }}</span>
+							</div>
+						{% endfor %}
+					</div>
+				</div>
+			</section>
+		{% endif %}
+
+		<section class="block cta-block" id="contact">
+			<div class="block-inner">
+				<div class="block-head">
+					<span class="eyebrow">Interesse</span>
+					<h2 class="heading-lg">Meer weten over {{ post.title }}?</h2>
+					<p class="text-body--lede">Neem gerust contact op voor bijkomende informatie, extra beeldmateriaal of een bezoek aan de opfok in {{ company.city }}.</p>
+				</div>
+
+				<div class="panel-cta">
+					<a class="btn btn-primary" href="mailto:{{ company.email }}?subject={{ ('Interesse in ' ~ post.title)|url_encode }}">E-mail ons</a>
+					{% for person in people %}
+						<a class="btn btn-ghost" href="tel:{{ person.tel }}">Bel {{ person.first }}</a>
+					{% endfor %}
+				</div>
+
+				<div class="cta-contact">
+					<span>{{ company.address }}, {{ company.city_line }}</span>
+					<a href="mailto:{{ company.email }}">{{ company.email }}</a>
+				</div>
+			</div>
+		</section>
+	</article>
+{% endblock %}

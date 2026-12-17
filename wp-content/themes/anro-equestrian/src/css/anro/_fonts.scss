@@ -1,0 +1,17 @@
+// Merkfonts (aangeleverd, geen Google Fonts). Paden relatief t.o.v. src/css/app.scss.
+@font-face {
+  font-family: "VolkoSans";
+  src: url("../fonts/VolkoSansText-Medium.woff2") format("woff2"),
+       url("../fonts/VolkoSansText-Medium.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "AlethiaPro";
+  src: url("../fonts/AlethiaPro-Regular.woff2") format("woff2"),
+       url("../fonts/AlethiaPro-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

@@ -1,0 +1,9 @@
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, .chip:focus-visible{
+  outline: 1px solid var(--gold-soft);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  .subnav, .nav-links, .horse-card, .horse-card-media img, .gallery-item img{ transition:none !important; }
+}

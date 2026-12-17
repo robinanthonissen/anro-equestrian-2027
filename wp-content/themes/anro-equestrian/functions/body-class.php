@@ -6,6 +6,9 @@ if ( ! function_exists( 'mint_body_class' ) ) {
 	function mint_body_class($classes) {
 		if ( ! is_404() && ! is_admin() ) {
 			global $post;
+			if ( ! $post ) {
+				return $classes;
+			}
 			$id = $post->ID;
 			$format = get_post_format( $post->ID );
 			// Page Name

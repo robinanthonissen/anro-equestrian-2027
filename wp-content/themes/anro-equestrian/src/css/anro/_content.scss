@@ -1,0 +1,29 @@
+// Gewone pagina's (privacyverklaring, …) en 404
+.page-content{
+  .text-body{
+    h2, h3{ font-family: var(--font-heading); font-weight: 500; color: var(--paper); line-height: 1.25; margin: 32px 0 10px; }
+    h2{ font-size: 1.4rem; }
+    h3{ font-size: 1.15rem; }
+    p{ margin-top: 14px; }
+    img{ border-radius: 16px; margin: 20px 0; }
+  }
+}
+.error-404{
+  min-height: 60vh; display: flex; align-items: center;
+  .panel-cta{ justify-content: center; margin-top: 20px; }
+}
+.editor-cta{ margin-top: 24px; }
+.page-content .block-head{ margin-bottom: 24px; }
+
+// Lege blokken in de editor
+.block-empty{
+  border: 1px dashed var(--glass-border);
+  border-radius: 16px;
+  padding: 32px;
+  text-align: center;
+  font-family: var(--font-heading);
+  font-size: .75rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: rgba(246,241,231,0.5);
+}

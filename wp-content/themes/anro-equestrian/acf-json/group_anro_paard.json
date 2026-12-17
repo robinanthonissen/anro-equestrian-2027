@@ -1,0 +1,890 @@
+{
+    "key": "group_anro_paard",
+    "title": "Paard",
+    "fields": [
+        {
+            "key": "field_anro_paard_tab_algemeen",
+            "label": "Algemeen",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_anro_paard_ondertitel",
+            "label": "Ondertitel",
+            "name": "ondertitel",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Korte afstammingsregel onder de naam, bv. \"Pegase van 't Ruytershof x Plot Blue\".",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "Vader x Vader van moeder",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_anro_paard_geboortejaar",
+            "label": "Geboortejaar",
+            "name": "geboortejaar",
+            "aria-label": "",
+            "type": "number",
+            "instructions": "",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "25",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "min": 1980,
+            "max": 2100,
+            "step": 1,
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_anro_paard_stamboek",
+            "label": "Stamboek",
+            "name": "stamboek",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "25",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "bv. BWP, Zangersheide, ISH",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_anro_paard_geslacht",
+            "label": "Geslacht",
+            "name": "geslacht",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "25",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "merrie": "Merrie",
+                "hengst": "Hengst",
+                "ruin": "Ruin"
+            },
+            "default_value": "merrie",
+            "return_format": "array",
+            "multiple": 0,
+            "allow_null": 0,
+            "ui": 0,
+            "ajax": 0,
+            "placeholder": ""
+        },
+        {
+            "key": "field_anro_paard_rol",
+            "label": "Rol",
+            "name": "rol",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "Bepaalt samen met het geslacht de filters op het paardenoverzicht.",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "25",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "fokmerrie": "Fokmerrie",
+                "veulen": "Veulen",
+                "jong-paard": "Jong paard",
+                "sportpaard": "Sportpaard",
+                "dekhengst": "Dekhengst"
+            },
+            "default_value": "veulen",
+            "return_format": "array",
+            "multiple": 0,
+            "allow_null": 0,
+            "ui": 0,
+            "ajax": 0,
+            "placeholder": ""
+        },
+        {
+            "key": "field_anro_paard_kleur",
+            "label": "Kleur",
+            "name": "kleur",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "25",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "bv. Vos, Bruin",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_anro_paard_stokmaat",
+            "label": "Stokmaat",
+            "name": "stokmaat",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "25",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "bv. 1.65m of n.b.",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_anro_paard_fokker",
+            "label": "Fokker",
+            "name": "fokker",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Optioneel. Leeg = geen \"Fokker\"-rij.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "bv. Anro Equestrian",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_anro_paard_samenvatting",
+            "label": "Korte samenvatting",
+            "name": "samenvatting",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Eén zin. Wordt gebruikt als meta description (Yoast valt hierop terug als je daar niets invult).",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "rows": 2,
+            "new_lines": "",
+            "maxlength": 200,
+            "default_value": "",
+            "placeholder": ""
+        },
+        {
+            "key": "field_anro_paard_uitgelicht",
+            "label": "Uitgelicht op de homepage",
+            "name": "uitgelicht",
+            "aria-label": "",
+            "type": "true_false",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "message": "",
+            "default_value": 0,
+            "ui": 1,
+            "ui_on_text": "Ja",
+            "ui_off_text": "Nee"
+        },
+        {
+            "key": "field_anro_paard_tab_over",
+            "label": "Over dit paard",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_anro_paard_over_titel",
+            "label": "Titel",
+            "name": "over_titel",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Leeg = \"Karakter & aanleg\".",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "Karakter & aanleg",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_anro_paard_over_tekst",
+            "label": "Tekst",
+            "name": "over_tekst",
+            "aria-label": "",
+            "type": "wysiwyg",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "tabs": "visual",
+            "toolbar": "basic",
+            "media_upload": 0,
+            "delay": 0,
+            "default_value": ""
+        },
+        {
+            "key": "field_anro_paard_tab_beelden",
+            "label": "Beelden",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_anro_paard_hero_afbeelding",
+            "label": "Hero-afbeelding",
+            "name": "hero_afbeelding",
+            "aria-label": "",
+            "type": "image",
+            "instructions": "Grote achtergrondfoto bovenaan de detailpagina. Leeg = de kaartfoto (uitgelichte afbeelding) wordt gebruikt.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "id",
+            "library": "all",
+            "preview_size": "medium",
+            "min_width": "",
+            "min_height": "",
+            "min_size": "",
+            "max_width": "",
+            "max_height": "",
+            "max_size": "",
+            "mime_types": "jpg,jpeg,png,webp"
+        },
+        {
+            "key": "field_anro_paard_galerij",
+            "label": "Galerij",
+            "name": "galerij",
+            "aria-label": "",
+            "type": "gallery",
+            "instructions": "Foto's (en eventueel mp4-video's). Het bijschrift van een afbeelding in de mediabibliotheek wordt het onderschrift in de galerij.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "id",
+            "library": "all",
+            "preview_size": "medium",
+            "insert": "append",
+            "min": "",
+            "max": "",
+            "min_width": "",
+            "min_height": "",
+            "min_size": "",
+            "max_width": "",
+            "max_height": "",
+            "max_size": "",
+            "mime_types": "jpg,jpeg,png,webp,mp4"
+        },
+        {
+            "key": "field_anro_paard_tab_afstamming",
+            "label": "Afstamming",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_anro_paard_afstamming_intro",
+            "label": "",
+            "name": "",
+            "aria-label": "",
+            "type": "message",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "Vul vader en moeder in, en per grootouder ook diens ouders (die verschijnen als kleine regel \"v. … · m. …\"). Onbekend = <strong>n.n.</strong>",
+            "new_lines": "",
+            "esc_html": 0
+        },
+        {
+            "key": "field_anro_paard_vader",
+            "label": "Vader",
+            "name": "vader",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_anro_paard_moeder",
+            "label": "Moeder",
+            "name": "moeder",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_anro_paard_vader_vader",
+            "label": "Vader van vader",
+            "name": "vader_vader",
+            "aria-label": "",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_anro_paard_vader_vader_naam",
+                    "label": "Naam",
+                    "name": "naam",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "100",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "n.n.",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_anro_paard_vader_vader_vader",
+                    "label": "Vader",
+                    "name": "vader",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "n.n.",
+                    "prepend": "v.",
+                    "append": ""
+                },
+                {
+                    "key": "field_anro_paard_vader_vader_moeder",
+                    "label": "Moeder",
+                    "name": "moeder",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "n.n.",
+                    "prepend": "m.",
+                    "append": ""
+                }
+            ]
+        },
+        {
+            "key": "field_anro_paard_vader_moeder",
+            "label": "Moeder van vader",
+            "name": "vader_moeder",
+            "aria-label": "",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_anro_paard_vader_moeder_naam",
+                    "label": "Naam",
+                    "name": "naam",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "100",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "n.n.",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_anro_paard_vader_moeder_vader",
+                    "label": "Vader",
+                    "name": "vader",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "n.n.",
+                    "prepend": "v.",
+                    "append": ""
+                },
+                {
+                    "key": "field_anro_paard_vader_moeder_moeder",
+                    "label": "Moeder",
+                    "name": "moeder",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "n.n.",
+                    "prepend": "m.",
+                    "append": ""
+                }
+            ]
+        },
+        {
+            "key": "field_anro_paard_moeder_vader",
+            "label": "Vader van moeder",
+            "name": "moeder_vader",
+            "aria-label": "",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_anro_paard_moeder_vader_naam",
+                    "label": "Naam",
+                    "name": "naam",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "100",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "n.n.",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_anro_paard_moeder_vader_vader",
+                    "label": "Vader",
+                    "name": "vader",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "n.n.",
+                    "prepend": "v.",
+                    "append": ""
+                },
+                {
+                    "key": "field_anro_paard_moeder_vader_moeder",
+                    "label": "Moeder",
+                    "name": "moeder",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "n.n.",
+                    "prepend": "m.",
+                    "append": ""
+                }
+            ]
+        },
+        {
+            "key": "field_anro_paard_moeder_moeder",
+            "label": "Moeder van moeder",
+            "name": "moeder_moeder",
+            "aria-label": "",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_anro_paard_moeder_moeder_naam",
+                    "label": "Naam",
+                    "name": "naam",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "100",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "n.n.",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_anro_paard_moeder_moeder_vader",
+                    "label": "Vader",
+                    "name": "vader",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "n.n.",
+                    "prepend": "v.",
+                    "append": ""
+                },
+                {
+                    "key": "field_anro_paard_moeder_moeder_moeder",
+                    "label": "Moeder",
+                    "name": "moeder",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "n.n.",
+                    "prepend": "m.",
+                    "append": ""
+                }
+            ]
+        },
+        {
+            "key": "field_anro_paard_tab_resultaten",
+            "label": "Resultaten",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_anro_paard_resultaten",
+            "label": "Resultaten",
+            "name": "resultaten",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "Highlights van keuringen en wedstrijden. Leeg = de sectie wordt niet getoond.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "table",
+            "button_label": "Resultaat toevoegen",
+            "min": 0,
+            "max": 0,
+            "collapsed": "",
+            "pagination": 0,
+            "rows_per_page": 20,
+            "sub_fields": [
+                {
+                    "key": "field_anro_paard_resultaten_jaar",
+                    "label": "Jaar",
+                    "name": "jaar",
+                    "aria-label": "",
+                    "type": "number",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "15",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "min": "",
+                    "max": "",
+                    "step": 1,
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_anro_paard_resultaten"
+                },
+                {
+                    "key": "field_anro_paard_resultaten_wedstrijd",
+                    "label": "Wedstrijd / keuring",
+                    "name": "wedstrijd",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "55",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_anro_paard_resultaten"
+                },
+                {
+                    "key": "field_anro_paard_resultaten_resultaat",
+                    "label": "Resultaat",
+                    "name": "resultaat",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "30",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "bv. Kampioen, 84 punten",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_anro_paard_resultaten"
+                }
+            ]
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "cpt_paard"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "acf_after_title",
+    "style": "seamless",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [
+        "the_content",
+        "excerpt",
+        "discussion",
+        "comments",
+        "author",
+        "format",
+        "categories",
+        "tags",
+        "send-trackbacks"
+    ],
+    "active": true,
+    "description": "Vaste structuur voor elke paardenpagina.",
+    "show_in_rest": 0,
+    "modified": 1797522007
+}

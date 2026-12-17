@@ -1,28 +1,14 @@
-{#
-/**
- * Block Name: Hero Block
- *
- */
-#}
-<section id="{{ block.anchor ? block.anchor : 'block-hero-' ~ block.id }}" class="b-hero">
-    <div class="row b-hero__image lazy {% if not fields.full_height %}small{% endif %}" data-src="{{ Image(fields.image).src }}"{#{ Image(fields.image).src }}"#} {% if is_preview %}style="background-image: url('{{ Image(fields.image).src }}');"{% endif %}>
-        <div class="b-hero__filter"></div>
-        <div class="b-hero__content">
-            <div class="container">
-                <div class="row">
-                    <div class="b-hero__content-inner {% if fields.full_height %}text-center{% endif %}" data-aos="fade-up">
-                        <h1>{{ fields.title }}</h1>
-                        {% if fields.text %}
-                            <p class="text-600">{{ fields.text }}</p>
-                        {% endif %}
-                        {% if fields.button and fields.button.url %}
-                            <div class="button-container">
-                                <a class="btn btn-primary lg" href="{{ fields.button.url }}">{{ fields.button.title }}</a>
-                            </div>
-                        {% endif %}
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+{# Blok: Hero — grote foto met glazen paneel #}
+{% set image = fields.afbeelding ? get_image(fields.afbeelding) : null %}
+{% set src = image ? image.src('img-xxlarge') : theme.link ~ '/src/img/anro/hero.jpg' %}
+<section id="{{ block_id }}" class="home-hero">
+	<div class="home-hero-visual" style="--hero-image: url('{{ src }}');" aria-hidden="true"></div>
+	<div class="home-hero-inner container">
+		<div class="home-hero-panel card">
+			{% if fields.eyebrow %}<p class="tagline">{{ fields.eyebrow }}</p>{% endif %}
+			<h1 class="heading-xl">{{ fields.titel ?: 'Titel van de hero' }}</h1>
+			{% if fields.tekst %}<p class="text-body--lede">{{ fields.tekst|nl2br }}</p>{% endif %}
+			{% include 'blocks/_buttons.twig' %}
+		</div>
+	</div>
 </section>

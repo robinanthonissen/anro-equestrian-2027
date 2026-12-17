@@ -1,0 +1,17 @@
+{# Blok: Team — personen uit Website → Company Info → Contactpersonen #}
+<section id="{{ block_id }}" class="block">
+	<div class="block-inner">
+		{% include 'blocks/_head.twig' %}
+		<div class="people-grid">
+			{% for person in people %}
+				<div class="person-card card">
+					<span class="name">{{ person.name }}</span>
+					<span class="role">{{ site.title }}</span>
+					{% if person.phone %}
+						<p class="text-body--lede">Bereikbaar op <a href="tel:{{ person.tel }}">{{ person.phone }}</a> voor al je vragen over onze paarden en de opfok.</p>
+					{% endif %}
+				</div>
+			{% endfor %}
+		</div>
+	</div>
+</section>

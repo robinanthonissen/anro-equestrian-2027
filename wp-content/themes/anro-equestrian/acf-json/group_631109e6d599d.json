@@ -1,48 +1,51 @@
 {
     "key": "group_631109e6d599d",
-    "title": "Block - CTA",
+    "title": "Blok - Call to action",
     "fields": [
         {
-            "key": "field_645bf24e31e68",
-            "label": "Content",
-            "name": "",
+            "key": "field_anro_cta_eyebrow",
+            "label": "Bovenschrift",
+            "name": "eyebrow",
             "aria-label": "",
-            "type": "tab",
-            "instructions": "",
+            "type": "text",
+            "instructions": "Kleine gouden hoofdletters boven de titel.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
-                "width": "",
+                "width": "33",
                 "class": "",
                 "id": ""
             },
-            "placement": "top",
-            "endpoint": 0
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
         },
         {
-            "key": "field_631109ecf4807",
-            "label": "Title",
-            "name": "title",
+            "key": "field_anro_cta_titel",
+            "label": "Titel",
+            "name": "titel",
             "aria-label": "",
             "type": "text",
             "instructions": "",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
-                "width": "",
+                "width": "67",
                 "class": "",
                 "id": ""
             },
             "default_value": "",
+            "maxlength": "",
             "placeholder": "",
             "prepend": "",
-            "append": "",
-            "maxlength": ""
+            "append": ""
         },
         {
-            "key": "field_631109f3f4808",
-            "label": "Text",
-            "name": "text",
+            "key": "field_anro_cta_tekst",
+            "label": "Tekst",
+            "name": "tekst",
             "aria-label": "",
             "type": "textarea",
             "instructions": "",
@@ -54,101 +57,42 @@
                 "id": ""
             },
             "default_value": "",
-            "placeholder": "",
             "maxlength": "",
-            "rows": "",
+            "rows": 2,
+            "placeholder": "",
             "new_lines": ""
         },
         {
-            "key": "field_631109faf4809",
-            "label": "Button",
-            "name": "button",
+            "key": "field_anro_cta_knop_1",
+            "label": "Knop (goud)",
+            "name": "knop_1",
             "aria-label": "",
             "type": "link",
             "instructions": "",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
-                "width": "",
+                "width": "50",
                 "class": "",
                 "id": ""
             },
             "return_format": "array"
         },
         {
-            "key": "field_63110a00f480a",
-            "label": "Background Image",
-            "name": "background_image",
+            "key": "field_anro_cta_knop_2",
+            "label": "Knop (omlijnd)",
+            "name": "knop_2",
             "aria-label": "",
-            "type": "image",
+            "type": "link",
             "instructions": "",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
-                "width": "",
+                "width": "50",
                 "class": "",
                 "id": ""
             },
-            "return_format": "array",
-            "preview_size": "medium",
-            "library": "all",
-            "min_width": "",
-            "min_height": "",
-            "min_size": "",
-            "max_width": "",
-            "max_height": "",
-            "max_size": "",
-            "mime_types": ""
-        },
-        {
-            "key": "field_645bf25631e69",
-            "label": "Settings",
-            "name": "",
-            "aria-label": "",
-            "type": "tab",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "placement": "top",
-            "endpoint": 0
-        },
-        {
-            "key": "field_6654eb28432cd",
-            "label": "Background Color",
-            "name": "background_color",
-            "aria-label": "",
-            "type": "select",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "choices": {
-                "bg-primary": "Primary",
-                "bg-secondary": "Secondary",
-                "bg-primary-faded": "Primary Faded",
-                "bg-secondary-faded": "Secondary Faded",
-                "bg-white": "White",
-                "bg-black": "Black",
-                "bg-dark": "Dark",
-                "bg-light": "Light",
-                "bg-transparent": "Transparent"
-            },
-            "default_value": "bg-transparent",
-            "return_format": "value",
-            "multiple": 0,
-            "allow_null": 0,
-            "ui": true,
-            "ajax": 0,
-            "placeholder": ""
+            "return_format": "array"
         }
     ],
     "location": [
@@ -156,7 +100,7 @@
             {
                 "param": "block",
                 "operator": "==",
-                "value": "acf\/cta"
+                "value": "acf/cta"
             }
         ]
     ],
@@ -169,5 +113,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1683747426
+    "modified": 1797522007
 }

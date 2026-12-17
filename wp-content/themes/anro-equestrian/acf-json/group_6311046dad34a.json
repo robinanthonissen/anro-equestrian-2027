@@ -54,6 +54,26 @@
             "endpoint": 0
         },
         {
+            "key": "field_anro_opt_footer_tekst",
+            "label": "Korte omschrijving (footer)",
+            "name": "footer_tekst",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "rows": 3,
+            "new_lines": "",
+            "maxlength": "",
+            "default_value": "Kleinschalige fokkerij en opfok van kwaliteitsvolle sportpaarden in Loenhout. Persoonlijke begeleiding van veulen tot jong paard.",
+            "placeholder": ""
+        },
+        {
             "key": "field_632b72602f826",
             "label": "Menu",
             "name": "",
@@ -250,6 +270,113 @@
             "prepend": "",
             "append": "",
             "maxlength": ""
+        },
+        {
+            "key": "field_anro_opt_contactpersonen",
+            "label": "Contactpersonen",
+            "name": "contactpersonen",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "Getoond in de footer, op de contactpagina, Over ons en bij elk paard (\"Bel …\"). Op de site wordt enkel de voornaam gebruikt in labels.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "table",
+            "button_label": "Contactpersoon toevoegen",
+            "min": 0,
+            "max": 0,
+            "collapsed": "",
+            "pagination": 0,
+            "rows_per_page": 20,
+            "sub_fields": [
+                {
+                    "key": "field_anro_opt_cp_voornaam",
+                    "label": "Voornaam",
+                    "name": "voornaam",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "25",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_anro_opt_contactpersonen"
+                },
+                {
+                    "key": "field_anro_opt_cp_naam",
+                    "label": "Volledige naam",
+                    "name": "naam",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "35",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_anro_opt_contactpersonen"
+                },
+                {
+                    "key": "field_anro_opt_cp_telefoon",
+                    "label": "Telefoon",
+                    "name": "telefoon",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "40",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "+32 4xx xx xx xx",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_anro_opt_contactpersonen"
+                }
+            ]
+        },
+        {
+            "key": "field_anro_opt_contact_formulier",
+            "label": "Contactformulier (shortcode)",
+            "name": "contact_formulier",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Shortcode van het Contact Form 7-formulier op de contactpagina. Leeg = het eerste CF7-formulier wordt gebruikt.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "prepend": "",
+            "append": "",
+            "placeholder": "[contact-form-7 id=\"…\" title=\"Contact\"]"
         },
         {
             "key": "field_6320d48a9d299",
@@ -470,5 +597,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1683395375
+    "modified": 1797522007
 }

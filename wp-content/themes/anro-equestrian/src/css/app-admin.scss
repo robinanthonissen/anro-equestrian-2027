@@ -1,6 +1,36 @@
 @import "./app-vendor.scss";
 
-div[data-type*="acf/"]:not(.is-selected){
-  @import "./app-elements.scss";
+/* ----------------------------------------
+  Gutenberg: ACF-blokken tonen zoals op de site
+---------------------------------------- */
+@import "./base/variables.scss";
+@import "./base/mixins.scss";
+@import "./anro/fonts";
+@import "./anro/tokens";
+
+div[data-type*="acf/"]{
+  @include anro-tokens;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: normal;
+
+  h1, h2, h3, p, ul, ol, dl, dd{ margin: 0; }
+  ul, ol{ list-style: none; padding: 0; }
+  a{ color: inherit; }
+  img{ max-width: 100%; height: auto; display: block; }
+
+  @import "./anro/components";
+  @import "./anro/home";
+  @import "./anro/horses";
+  @import "./anro/about";
+  @import "./anro/contact";
+  @import "./anro/content";
+
+  // in de editor geen volledige schermhoogte voor de hero
+  .home-hero{ min-height: 560px; }
+  .horse-card, .btn{ pointer-events: none; }
 }
+
 @import "./wp/admin.scss";

@@ -1,0 +1,33 @@
+{% extends "base.twig" %}
+
+{% block content %}
+	<section class="block" id="paarden">
+		<div class="block-inner">
+			<div class="block-head">
+				<span class="eyebrow">Onze paarden</span>
+				<h1 class="heading-xl">Overzicht</h1>
+				<p class="text-body--lede">Alle paarden uit onze fokkerij en opfok. Klik op een paard voor afstamming, foto&rsquo;s en resultaten.</p>
+			</div>
+
+			{% if posts|length %}
+				{% if filters|length > 1 %}
+					<div class="filter-bar" role="group" aria-label="Filter paarden">
+						<button type="button" class="chip is-active" data-filter="all" aria-pressed="true">Alle</button>
+						{% for value, label in filters %}
+							<button type="button" class="chip" data-filter="{{ value }}" aria-pressed="false">{{ label }}</button>
+						{% endfor %}
+					</div>
+				{% endif %}
+
+				<div class="cards-grid horses-grid">
+					{% for horse in posts %}
+						{% include 'partial/horse-card.twig' with { horse: horse, show_tags: true } %}
+					{% endfor %}
+				</div>
+				<p class="empty-state" hidden>Geen paarden gevonden voor deze filter.</p>
+			{% else %}
+				<p class="text-body--lede">Binnenkort verschijnen hier onze paarden.</p>
+			{% endif %}
+		</div>
+	</section>
+{% endblock %}

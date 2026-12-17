@@ -1,0 +1,40 @@
+html{ scroll-behavior: smooth; }
+
+body{
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: normal;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+.app{ flex: 1 0 auto; }
+
+ul, ol{ list-style: none; margin: 0; padding: 0; }
+a{ color: inherit; }
+a:hover{ color: inherit; }
+img, video{ max-width: 100%; height: auto; display: block; }
+strong, b{ font-weight: 700; }
+em, i{ font-style: italic; }
+
+// Ankers (#afstamming, …) landen onder de sticky header i.p.v. erachter
+[id]{ scroll-margin-top: calc(var(--header-h) + 16px); }
+
+.sr-only{
+  position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+  overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;
+}
+
+.skip-link{
+  position: absolute; left: 16px; top: -100px; z-index: 200;
+  background: var(--gold); color: var(--ink);
+  padding: 10px 16px; border-radius: var(--radius-pill);
+  font-family: var(--font-heading); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase;
+  text-decoration: none;
+  &:focus{ top: 12px; }
+}

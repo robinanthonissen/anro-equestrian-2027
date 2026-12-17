@@ -1,0 +1,23 @@
+{# Blok: Uitgelichte paarden #}
+{% set horses = function('anro_featured_horses', fields.aantal ?: 3) %}
+<section id="{{ block_id }}" class="block">
+	<div class="block-inner">
+		{% include 'blocks/_head.twig' %}
+
+		{% if horses %}
+			<div class="cards-grid featured-grid">
+				{% for horse in horses %}
+					{% include 'partial/horse-card.twig' with { horse: horse, show_tags: fields.tags } %}
+				{% endfor %}
+			</div>
+		{% else %}
+			<p class="text-body--lede">Binnenkort verschijnen hier onze paarden.</p>
+		{% endif %}
+
+		{% if fields.knop and fields.knop.url %}
+			<div class="panel-cta featured-more">
+				<a class="btn btn-primary" href="{{ fields.knop.url }}"{{ fields.knop.target ? ' target="' ~ fields.knop.target ~ '" rel="noopener"' }}>{{ fields.knop.title }}</a>
+			</div>
+		{% endif %}
+	</div>
+</section>

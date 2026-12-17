@@ -1,0 +1,30 @@
+{# Blok: Intro met cijfers (+ optionele kaart) #}
+{% set has_card = fields.kaart_titel or fields.kaart_tekst %}
+<section id="{{ block_id }}" class="block">
+	<div class="block-inner{{ has_card ? ' intro-grid' }}">
+		<div>
+			{% if fields.eyebrow %}<span class="eyebrow">{{ fields.eyebrow }}</span>{% endif %}
+			{% if fields.titel %}<h2 class="heading-lg">{{ fields.titel }}</h2>{% endif %}
+			{% if fields.tekst %}<div class="text-body">{{ fields.tekst }}</div>{% endif %}
+			{% if fields.cijfers %}
+				<div class="stat-row">
+					{% for cijfer in fields.cijfers %}
+						<div class="stat"><span class="num">{{ cijfer.waarde }}</span><span class="cap">{{ cijfer.label }}</span></div>
+					{% endfor %}
+				</div>
+			{% endif %}
+			{% if fields.knop and fields.knop.url %}
+				<div class="panel-cta">
+					<a class="btn btn-ghost" href="{{ fields.knop.url }}"{{ fields.knop.target ? ' target="' ~ fields.knop.target ~ '" rel="noopener"' }}>{{ fields.knop.title }}</a>
+				</div>
+			{% endif %}
+		</div>
+		{% if has_card %}
+			<div class="card intro-card">
+				{% if fields.kaart_eyebrow %}<span class="eyebrow">{{ fields.kaart_eyebrow }}</span>{% endif %}
+				{% if fields.kaart_titel %}<h3 class="heading-lg">{{ fields.kaart_titel }}</h3>{% endif %}
+				{% if fields.kaart_tekst %}<p class="text-body--lede">{{ fields.kaart_tekst|nl2br }}</p>{% endif %}
+			</div>
+		{% endif %}
+	</div>
+</section>

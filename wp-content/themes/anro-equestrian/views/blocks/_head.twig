@@ -1,0 +1,11 @@
+{# Kop van een blok: bovenschrift, titel (h1 of h2) en optionele intro.
+   Variabelen: fields, head_class (optioneel), lede_field (optioneel, standaard 'tekst') #}
+{% set tag = fields.h1 ? 'h1' : 'h2' %}
+{% set lede = fields[lede_field ?? 'tekst'] ?? '' %}
+{% if fields.eyebrow or fields.titel or lede %}
+	<div class="block-head {{ head_class ?? '' }}">
+		{% if fields.eyebrow %}<span class="eyebrow">{{ fields.eyebrow }}</span>{% endif %}
+		{% if fields.titel %}<{{ tag }} class="{{ fields.h1 ? 'heading-xl' : 'heading-lg' }}">{{ fields.titel }}</{{ tag }}>{% endif %}
+		{% if lede and not (no_lede ?? false) %}<p class="text-body--lede">{{ lede|nl2br }}</p>{% endif %}
+	</div>
+{% endif %}
